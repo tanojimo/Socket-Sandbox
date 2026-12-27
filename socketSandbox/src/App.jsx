@@ -1,9 +1,10 @@
 import GameBox from "./components/GameBox";
 import Chat from "./components/Chat";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import socket from "./services/socket";
 
 const App = () => {
+  const [messages, setMessages] = useState({});
   useEffect(() => {
     socket.connect();
 
@@ -28,7 +29,7 @@ const App = () => {
         <GameBox />
       </div>
       <div className="col-span-1">
-        <Chat />
+        <Chat messages={messages} setMessages={setMessages} />
       </div>
     </div>
   );
