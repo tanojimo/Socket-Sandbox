@@ -9,16 +9,16 @@ const Chat = ({ messages, setMessages }) => {
     <div className="w-full h-full flex flex-col gap-2">
       <div className="w-full h-full border-4 border-border rounded-xl overflow-hidden py-6 px-3">
         {messages.map((val, i) => (
-          <div key={i} className="w-full h-10 flex items-center">
+          <div key={i} className="w-full min-h-10 flex items-stretch">
             <div
-              className={`${val.type == 1 ? "text-text" : "text-accent"} h-full w-9 flex justify-center items-center text-2xl pb-1`}
+              className={`${val.type == 1 ? "text-text" : "text-accent"} w-9 shrink-0 flex justify-center items-center text-2xl pb-2`}
             >
               •
             </div>
-            <div className="h-full w-[26%] flex justify-center items-center overflow-hidden text-sm">
+            <div className="w-[26%] shrink-0 flex justify-center items-center text-sm py-2">
               {val.name}
             </div>
-            <div className="text-text-h h-full w-full flex justify-center items-center overflow-hidden">
+            <div className="text-text-h flex-1 min-w-0 flex justify-center items-center py-2 wrap-break-word">
               {val.msg}
             </div>
           </div>
