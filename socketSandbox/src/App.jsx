@@ -15,7 +15,7 @@ const App = () => {
         {
           name: "Server",
           msg: `Successfully Connected with id: ${socket.id}`,
-          type: 3,
+          type: 2,
         },
       ]);
     });

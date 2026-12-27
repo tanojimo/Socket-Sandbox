@@ -11,7 +11,7 @@ const Chat = ({ messages, setMessages }) => {
         {messages.map((val, i) => (
           <div key={i} className="w-full h-10 flex items-center">
             <div
-              className={`${val.type == 2 ? "text-text" : "text-accent"} h-full w-9 flex justify-center items-center text-2xl pb-1`}
+              className={`${val.type == 1 ? "text-text" : "text-accent"} h-full w-9 flex justify-center items-center text-2xl pb-1`}
             >
               •
             </div>
@@ -79,6 +79,23 @@ const Chat = ({ messages, setMessages }) => {
             }
             setMsgInput(val);
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              const val = e.target.value;
+              if (val !== "") {
+                setMessages((prev) => [
+                  ...prev,
+                  {
+                    name: nameInput || "Unknown",
+                    msg: val,
+                    type: 0,
+                  },
+                ]);
+              }
+              setMsgInput("");
+              setSendVisibility(false);
+            }
+          }}
         />
         <div
           className={`${sendVisibility ? "flex" : "hidden"} h-full aspect-square justify-center items-center`}
@@ -86,6 +103,16 @@ const Chat = ({ messages, setMessages }) => {
           <div
             className="bg-accent active:bg-accent hover:bg-accent-bg duration-75 group rounded-full p-2 cursor-pointer"
             onClick={() => {
+              if (msgInput !== "") {
+                setMessages((prev) => [
+                  ...prev,
+                  {
+                    name: nameInput || "Unknown",
+                    msg: msgInput,
+                    type: 0,
+                  },
+                ]);
+              }
               setMsgInput("");
               setSendVisibility(false);
             }}
