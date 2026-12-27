@@ -8,17 +8,21 @@ const Chat = ({ messages, setMessages }) => {
   return (
     <div className="w-full h-full flex flex-col gap-2">
       <div className="w-full h-full border-4 border-border rounded-xl overflow-hidden py-6 px-3">
-        <div className="w-full h-10 flex items-center">
-          <div className="h-full w-9 flex justify-center items-center text-2xl pb-1">
-            •
+        {messages.map((val, i) => (
+          <div key={i} className="w-full h-10 flex items-center">
+            <div
+              className={`${val.type == 2 ? "text-text" : "text-accent"} h-full w-9 flex justify-center items-center text-2xl pb-1`}
+            >
+              •
+            </div>
+            <div className="h-full w-[26%] flex justify-center items-center overflow-hidden text-sm">
+              {val.name}
+            </div>
+            <div className="text-text-h h-full w-full flex justify-center items-center overflow-hidden">
+              {val.msg}
+            </div>
           </div>
-          <div className="h-full w-[26%] flex justify-center items-center overflow-hidden text-sm">
-            Tanojimo
-          </div>
-          <div className="h-full w-full flex justify-center items-center overflow-hidden">
-            Oh my god, this is tung tung tung sahur
-          </div>
-        </div>
+        ))}
       </div>
       <div className="w-full h-17 border-4 border-border rounded-xl flex flex-row overflow-hidden">
         <input

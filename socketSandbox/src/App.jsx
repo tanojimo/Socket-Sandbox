@@ -4,12 +4,20 @@ import { useEffect, useState } from "react";
 import socket from "./services/socket";
 
 const App = () => {
-  const [messages, setMessages] = useState({});
+  const [messages, setMessages] = useState([]);
   useEffect(() => {
     socket.connect();
 
     socket.on("connect", () => {
       console.log("Connected: ", socket.id);
+      setMessages((prev) => [
+        ...prev,
+        {
+          name: "Server",
+          msg: `Successfully Connected with id: ${socket.id}`,
+          type: 3,
+        },
+      ]);
     });
 
     socket.on("disconnect", () => {
