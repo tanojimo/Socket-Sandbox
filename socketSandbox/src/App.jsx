@@ -5,19 +5,30 @@ import socket from "./services/socket";
 
 const App = () => {
   const [messages, setMessages] = useState([]);
+
+  const addMessage = (name, msg, type) => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        name: name,
+        msg: msg,
+        type: type,
+      },
+    ]);
+    socket.emit("send:msg", {
+      id: socket.id,
+      name: name,
+      msg: msg,
+      type: type,
+    });
+  };
+
   useEffect(() => {
     socket.connect();
 
     socket.on("connect", () => {
       console.log("Connected: ", socket.id);
-      setMessages((prev) => [
-        ...prev,
-        {
-          name: "Server",
-          msg: `Successfully Connected with id: ${socket.id}`,
-          type: 2,
-        },
-      ]);
+      addMessage("Server", `Successfully Connected with id: ${socket.id}`, 2);
     });
 
     socket.on("disconnect", () => {
@@ -37,7 +48,7 @@ const App = () => {
         <GameBox />
       </div>
       <div className="col-span-1">
-        <Chat messages={messages} setMessages={setMessages} />
+        <Chat messages={messages} addMessage={addMessage} />
       </div>
     </div>
   );

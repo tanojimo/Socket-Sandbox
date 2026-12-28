@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const Chat = ({ messages, setMessages }) => {
+const Chat = ({ messages, addMessage }) => {
   const [nameInput, setNameInput] = useState("");
   const [crossVisibility, setCrossVisibility] = useState(false);
   const [msgInput, setMsgInput] = useState("");
@@ -83,14 +83,8 @@ const Chat = ({ messages, setMessages }) => {
             if (e.key === "Enter") {
               const val = e.target.value;
               if (val !== "") {
-                setMessages((prev) => [
-                  ...prev,
-                  {
-                    name: nameInput || "Unknown",
-                    msg: val,
-                    type: 0,
-                  },
-                ]);
+                const name = nameInput || "Unknown";
+                addMessage(name, val, 0);
               }
               setMsgInput("");
               setSendVisibility(false);
@@ -104,14 +98,7 @@ const Chat = ({ messages, setMessages }) => {
             className="bg-accent active:bg-accent hover:bg-accent-bg duration-75 group rounded-full p-2 cursor-pointer"
             onClick={() => {
               if (msgInput !== "") {
-                setMessages((prev) => [
-                  ...prev,
-                  {
-                    name: nameInput || "Unknown",
-                    msg: msgInput,
-                    type: 0,
-                  },
-                ]);
+                addMessage(nameInput || "Unknown", msgInput, 0);
               }
               setMsgInput("");
               setSendVisibility(false);
