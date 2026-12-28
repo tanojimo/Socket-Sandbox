@@ -6,21 +6,16 @@ import socket from "./services/socket";
 const App = () => {
   const [messages, setMessages] = useState([]);
 
-  const addMessage = (name, msg, type) => {
-    setMessages((prev) => [
-      ...prev,
-      {
-        name: name,
-        msg: msg,
-        type: type,
-      },
-    ]);
-    socket.emit("send:msg", {
-      id: socket.id,
+  const addMessage = (name, msg, type, sendBack = true) => {
+    const obj = {
       name: name,
       msg: msg,
       type: type,
-    });
+    };
+    setMessages((prev) => [...prev, obj]);
+    if (sendBack) {
+      socket.emit("send:msg", obj);
+    }
   };
 
   useEffect(() => {
@@ -28,16 +23,20 @@ const App = () => {
 
     socket.on("connect", () => {
       console.log("Connected: ", socket.id);
-      addMessage("Server", `Successfully Connected with id: ${socket.id}`, 2);
     });
 
     socket.on("disconnect", () => {
       console.log("Disconnected");
     });
 
+    socket.on("receive:msg", (msg) => {
+      addMessage(msg.name, msg.msg, msg.type, false);
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
+      socket.off("receive:msg");
       socket.disconnect();
     };
   }, []);

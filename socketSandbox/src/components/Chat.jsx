@@ -18,7 +18,7 @@ const Chat = ({ messages, addMessage }) => {
             <div className="w-[26%] shrink-0 flex justify-center items-center text-sm py-2">
               {val.name}
             </div>
-            <div className="text-text-h flex-1 min-w-0 flex justify-center items-center py-2 wrap-break-word">
+            <div className="text-text-h flex-1 min-w-0 flex items-center py-2 wrap-break-word">
               {val.msg}
             </div>
           </div>
