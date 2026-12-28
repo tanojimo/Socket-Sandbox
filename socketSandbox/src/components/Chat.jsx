@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Chat = ({ messages, addMessage }) => {
   const [nameInput, setNameInput] = useState("");
   const [crossVisibility, setCrossVisibility] = useState(false);
   const [msgInput, setMsgInput] = useState("");
   const [sendVisibility, setSendVisibility] = useState(false);
+  const msgEndRef = useRef(null);
+
+  useEffect(() => {
+    msgEndRef.current?.scrollIntoView({
+      behaviour: "smooth",
+    });
+  }, [messages]);
+
   return (
     <div className="w-full h-full min-h-0 flex flex-col gap-2">
       <div className="w-full flex-1 min-h-0 border-4 border-border rounded-xl overflow-x-hidden overflow-y-auto py-6 px-3">
@@ -23,6 +31,7 @@ const Chat = ({ messages, addMessage }) => {
             </div>
           </div>
         ))}
+        <div ref={msgEndRef} />
       </div>
       <div className="w-full h-17 border-4 shrink-0 border-border rounded-xl flex flex-row overflow-hidden">
         <input
