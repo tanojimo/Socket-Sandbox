@@ -17,6 +17,7 @@ const sendMsgToClient = (name, msg, type) => {
 };
 
 io.on("connection", (socket) => {
+  socket.emit("receive:msgHistory", messages);
   sendMsgToClient("Server", `Successfully Connected with id: ${socket.id}`, 2);
   socket.on("send:msg", (msg) => {
     messages.push(msg);

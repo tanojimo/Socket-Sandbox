@@ -33,6 +33,10 @@ const App = () => {
       addMessage(msg.name, msg.msg, msg.type, false);
     });
 
+    socket.on("receive:msgHistory", (history) => {
+      setMessages(history);
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
