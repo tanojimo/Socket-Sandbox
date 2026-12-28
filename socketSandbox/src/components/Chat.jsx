@@ -6,8 +6,8 @@ const Chat = ({ messages, addMessage }) => {
   const [msgInput, setMsgInput] = useState("");
   const [sendVisibility, setSendVisibility] = useState(false);
   return (
-    <div className="w-full h-full flex flex-col gap-2">
-      <div className="w-full h-full border-4 border-border rounded-xl overflow-hidden py-6 px-3">
+    <div className="w-full h-full min-h-0 flex flex-col gap-2">
+      <div className="w-full flex-1 min-h-0 border-4 border-border rounded-xl overflow-x-hidden overflow-y-auto py-6 px-3">
         {messages.map((val, i) => (
           <div key={i} className="w-full min-h-10 flex items-stretch">
             <div
@@ -24,7 +24,7 @@ const Chat = ({ messages, addMessage }) => {
           </div>
         ))}
       </div>
-      <div className="w-full h-17 border-4 border-border rounded-xl flex flex-row overflow-hidden">
+      <div className="w-full h-17 border-4 shrink-0 border-border rounded-xl flex flex-row overflow-hidden">
         <input
           type="text"
           value={nameInput}
@@ -64,7 +64,7 @@ const Chat = ({ messages, addMessage }) => {
           </div>
         </div>
       </div>
-      <div className="w-full h-17 border-4 border-border rounded-xl flex flex-row overflow-hidden">
+      <div className="w-full h-17 border-4 shrink-0 border-border rounded-xl flex flex-row overflow-hidden">
         <input
           type="text"
           value={msgInput}

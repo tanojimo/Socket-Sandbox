@@ -46,11 +46,11 @@ const App = () => {
   }, []);
 
   return (
-    <div className="w-screen h-screen p-8 grid grid-cols-3 gap-5">
+    <div className="w-screen h-screen p-8 grid grid-cols-3 grid-rows-1 gap-5 overflow-hidden">
       <div className="col-span-2 flex justify-center items-center">
         <GameBox />
       </div>
-      <div className="col-span-1">
+      <div className="col-span-1 min-h-0 min-w-0">
         <Chat messages={messages} addMessage={addMessage} />
       </div>
     </div>
