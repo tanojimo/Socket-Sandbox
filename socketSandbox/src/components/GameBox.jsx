@@ -4,6 +4,7 @@ import characterSprite from "../assets/characterSprite.png";
 import Sprite from "../services/Player";
 
 const GameBox = () => {
+  const keyRef = useRef(new Set());
   const playerRef = useRef({
     x: 20,
     y: 20,
@@ -36,21 +37,49 @@ const GameBox = () => {
       player = new Sprite(img);
 
       const gameLoop = (timestamp) => {
+        const keys = keyRef.current;
+        const speed = 200;
         const delta = timestamp - prevTime;
         prevTime = timestamp;
 
-        playerRef.current.direction = "down";
-        player.moving = playerRef.current.moving;
-        player.direction = playerRef.current.direction;
-        // playerRef.current.x += 1;
-        // playerRef.current.y += 1;
-        // const posX = playerRef.current.x;
+        let dx = 0;
+        let dy = 0;
+
+        if (keys.has("a")) {
+          dx -= 1;
+          playerRef.current.direction = "left";
+          player.direction = "left";
+        }
+        if (keys.has("d")) {
+          dx += 1;
+          playerRef.current.direction = "right";
+          player.direction = "right";
+        }
+        if (keys.has("w")) {
+          dy -= 1;
+          playerRef.current.direction = "up";
+          player.direction = "up";
+        }
+        if (keys.has("s")) {
+          dy += 1;
+          playerRef.current.direction = "down";
+          player.direction = "down";
+        }
+
+        const moving = dx !== 0 || dy !== 0;
+        playerRef.current.moving = moving;
+        player.moving = moving;
+
+        playerRef.current.x += dx * speed * (delta / 1000);
+        playerRef.current.y += dy * speed * (delta / 1000);
+
+        const posX = playerRef.current.x;
         const posY = playerRef.current.y;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         player.updateFrame(delta);
-        player.draw(ctx, 0, posY);
+        player.draw(ctx, posX, posY);
 
         animationId = requestAnimationFrame(gameLoop);
       };
@@ -60,6 +89,24 @@ const GameBox = () => {
     return () => {
       cancelAnimationFrame(animationId);
       resizeObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      keyRef.current.add(e.key.toLowerCase());
+    };
+
+    const handleKeyUp = (e) => {
+      keyRef.current.delete(e.key.toLowerCase());
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
     };
   }, []);
 
