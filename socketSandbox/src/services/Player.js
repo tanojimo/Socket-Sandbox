@@ -4,6 +4,8 @@ export default class Sprite {
     this.speed = speed;
     this.elapsed = 0;
 
+    this.scale = 3;
+
     this.frameWidth = 16;
     this.frameHeight = 16;
 
@@ -49,8 +51,8 @@ export default class Sprite {
       this.frameHeight,
       x,
       y,
-      this.frameWidth,
-      this.frameHeight,
+      this.frameWidth * this.scale,
+      this.frameHeight * this.scale,
     );
   }
 }

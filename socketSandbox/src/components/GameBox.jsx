@@ -18,7 +18,17 @@ const GameBox = () => {
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+
+      canvas.width = Math.floor(width);
+      canvas.height = Math.floor(height);
+
+      ctx.imageSmoothingEnabled = false;
+    });
+
+    resizeObserver.observe(canvas.parentElement);
 
     const img = new Image();
     img.src = characterSprite;
@@ -49,6 +59,7 @@ const GameBox = () => {
 
     return () => {
       cancelAnimationFrame(animationId);
+      resizeObserver.disconnect();
     };
   }, []);
 
