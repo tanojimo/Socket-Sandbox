@@ -66,12 +66,20 @@ const GameBox = () => {
           player.direction = "down";
         }
 
-        const moving = dx !== 0 || dy !== 0;
-        playerRef.current.moving = moving;
-        player.moving = moving;
+        if (dx !== 0 || dy !== 0) {
+          const len = Math.sqrt(dx * dx + dy * dy);
+          dx /= len;
+          dy /= len;
 
-        playerRef.current.x += dx * speed * (delta / 1000);
-        playerRef.current.y += dy * speed * (delta / 1000);
+          playerRef.current.x += dx * speed * (delta / 1000);
+          playerRef.current.y += dy * speed * (delta / 1000);
+
+          playerRef.current.moving = true;
+          player.moving = true;
+        } else {
+          playerRef.current.moving = false;
+          player.moving = false;
+        }
 
         const posX = playerRef.current.x;
         const posY = playerRef.current.y;
