@@ -1,21 +1,54 @@
 import { useEffect, useRef } from "react";
 import bg from "../assets/socketSandBox.png";
 import characterSprite from "../assets/characterSprite.png";
+import Sprite from "../services/Player";
 
 const GameBox = () => {
+  const playerRef = useRef({
+    x: 20,
+    y: 20,
+    direction: "down",
+    moving: true,
+  });
   const canvasRef = useRef(null);
   useEffect(() => {
+    let player;
+    let animationId;
+    let prevTime = 0;
+
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
 
     const img = new Image();
     img.src = characterSprite;
     img.onload = () => {
-      ctx.drawImage(img, 0, 0, 16, 16, 0, 0, 16, 16);
+      player = new Sprite(img);
+
+      const gameLoop = (timestamp) => {
+        const delta = timestamp - prevTime;
+        prevTime = timestamp;
+
+        playerRef.current.direction = "down";
+        player.moving = playerRef.current.moving;
+        player.direction = playerRef.current.direction;
+        // playerRef.current.x += 1;
+        // playerRef.current.y += 1;
+        // const posX = playerRef.current.x;
+        const posY = playerRef.current.y;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        player.updateFrame(delta);
+        player.draw(ctx, 0, posY);
+
+        animationId = requestAnimationFrame(gameLoop);
+      };
+      animationId = requestAnimationFrame(gameLoop);
     };
 
     return () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cancelAnimationFrame(animationId);
     };
   }, []);
 
