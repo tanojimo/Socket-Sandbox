@@ -5,6 +5,7 @@ const io = require("socket.io")(3000, {
 });
 
 let messages = [];
+let playerCords = [];
 
 const sendMsgToClient = (name, msg, type) => {
   const obj = {
@@ -25,7 +26,23 @@ io.on("connection", (socket) => {
     socket.broadcast.emit("receive:msg", msg);
   });
 
+  socket.on("send:cords", (cords) => {
+    const player = playerCords.find((p) => p.id == cords.id);
+    if (player) {
+      player.x = cords.x;
+      player.y = cords.y;
+      player.direction = cords.direction;
+      player.moving = player.moving;
+    } else {
+      playerCords.push(cords);
+    }
+  });
+
   socket.on("disconnect", () => {
+    const i = playerCords.findIndex((p) => p.id == socket.id);
+    if (i != -1) {
+      playerCords.splice(i, 1);
+    }
     sendMsgToClient("Server", "User Disconnected", 2);
   });
 });

@@ -31,6 +31,10 @@ const App = () => {
     socket.connect();
 
     socket.on("connect", () => {
+      socket.emit("send:cords", {
+        ...playerRef.current,
+        id: socket.id,
+      });
       console.log("Connected: ", socket.id);
     });
 
@@ -119,6 +123,11 @@ const App = () => {
 
           playerRef.current.moving = true;
           player.moving = true;
+
+          socket.emit("send:cords", {
+            ...playerRef.current,
+            id: socket.id,
+          });
         } else {
           playerRef.current.moving = false;
           player.moving = false;
