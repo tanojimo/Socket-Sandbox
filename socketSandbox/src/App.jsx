@@ -12,7 +12,7 @@ const App = () => {
     x: 20,
     y: 20,
     direction: "down",
-    moving: true,
+    moving: false,
   });
   const playersRef = useRef(new Map());
   const spritesRef = useRef(new Map());
@@ -70,6 +70,8 @@ const App = () => {
     let player;
     let animationId;
     let prevTime = 0;
+    let lastSent = 0;
+    let wasMoving = false;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -120,24 +122,27 @@ const App = () => {
           player.direction = "down";
         }
 
-        if (dx !== 0 || dy !== 0) {
+        const isMoving = dx !== 0 || dy !== 0;
+        playerRef.current.moving = isMoving;
+        player.moving = isMoving;
+
+        if (isMoving != wasMoving || timestamp - lastSent >= 10) {
+          socket.emit("send:cords", {
+            ...playerRef.current,
+            id: socket.id,
+          });
+
+          lastSent = timestamp;
+          wasMoving = isMoving;
+        }
+
+        if (isMoving) {
           const len = Math.sqrt(dx * dx + dy * dy);
           dx /= len;
           dy /= len;
 
           playerRef.current.x += dx * speed * (delta / 1000);
           playerRef.current.y += dy * speed * (delta / 1000);
-
-          playerRef.current.moving = true;
-          player.moving = true;
-
-          socket.emit("send:cords", {
-            ...playerRef.current,
-            id: socket.id,
-          });
-        } else {
-          playerRef.current.moving = false;
-          player.moving = false;
         }
 
         const posX = playerRef.current.x;

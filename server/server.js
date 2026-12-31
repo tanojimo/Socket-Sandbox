@@ -5,7 +5,7 @@ const io = require("socket.io")(3000, {
 });
 
 let messages = [];
-let playerCords = [];
+const playerCords = new Map();
 
 const sendMsgToClient = (name, msg, type) => {
   const obj = {
@@ -18,7 +18,7 @@ const sendMsgToClient = (name, msg, type) => {
 };
 
 io.on("connection", (socket) => {
-  socket.emit("receive:cords", playerCords);
+  socket.emit("receive:cords", Array.from(playerCords.values()));
   socket.emit("receive:msgHistory", messages);
   sendMsgToClient("Server", `Successfully Connected with id: ${socket.id}`, 2);
   socket.on("send:msg", (msg) => {
@@ -28,24 +28,19 @@ io.on("connection", (socket) => {
   });
 
   socket.on("send:cords", (cords) => {
-    const player = playerCords.find((p) => p.id == cords.id);
-    if (player) {
-      player.x = cords.x;
-      player.y = cords.y;
-      player.direction = cords.direction;
-      player.moving = cords.moving;
-    } else {
-      playerCords.push(cords);
-    }
-    io.emit("receive:cords", playerCords);
+    playerCords.set(socket.id, {
+      id: socket.id,
+      x: cords.x,
+      y: cords.y,
+      direction: cords.direction,
+      moving: cords.moving,
+    });
+    socket.broadcast.emit("receive:cords", Array.from(playerCords.values()));
   });
 
   socket.on("disconnect", () => {
-    const i = playerCords.findIndex((p) => p.id == socket.id);
-    if (i != -1) {
-      playerCords.splice(i, 1);
-    }
-    socket.broadcast.emit("receive:cords", playerCords);
+    playerCords.delete(socket.id);
+    socket.broadcast.emit("receive:cords", Array.from(playerCords.values()));
     sendMsgToClient("Server", "User Disconnected", 2);
   });
 });
