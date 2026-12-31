@@ -1,11 +1,12 @@
 import GameBox from "./components/GameBox";
 import Chat from "./components/Chat";
 import { useEffect, useState, useRef } from "react";
-import socket from "./services/socket";
+import createConnection from "./services/socket";
 import characterSprite from "./assets/characterSprite.png";
 import Sprite from "./services/Player.js";
 
 const App = () => {
+  const socket = createConnection("http://localhost:3000");
   const [messages, setMessages] = useState([]);
   const keyRef = useRef(new Set());
   const playerRef = useRef({
