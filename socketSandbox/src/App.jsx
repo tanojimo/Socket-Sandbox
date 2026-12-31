@@ -14,6 +14,8 @@ const App = () => {
     direction: "down",
     moving: true,
   });
+  const playersRef = useRef(new Map());
+  const spritesRef = useRef(new Map());
 
   const addMessage = (name, msg, type, sendBack = true) => {
     const obj = {
@@ -50,10 +52,15 @@ const App = () => {
       setMessages(history);
     });
 
+    socket.on("receive:cords", (players) => {
+      playersRef.current = new Map(players.map((p) => [p.id, p]));
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
       socket.off("receive:msg");
+      socket.off("receive:cords");
       socket.disconnect();
     };
   }, []);
@@ -140,6 +147,22 @@ const App = () => {
 
         player.updateFrame(delta);
         player.draw(ctx, posX, posY);
+
+        for (const [id, remotePlayer] of playersRef.current) {
+          if (id == socket.id) continue;
+          let sprite = spritesRef.current.get(id);
+
+          if (!sprite) {
+            sprite = new Sprite(img);
+            spritesRef.current.set(id, sprite);
+          }
+
+          sprite.direction = remotePlayer.direction;
+          sprite.moving = remotePlayer.moving;
+
+          sprite.updateFrame(delta);
+          sprite.draw(ctx, remotePlayer.x, remotePlayer.y);
+        }
 
         animationId = requestAnimationFrame(gameLoop);
       };

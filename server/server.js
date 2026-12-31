@@ -18,6 +18,7 @@ const sendMsgToClient = (name, msg, type) => {
 };
 
 io.on("connection", (socket) => {
+  socket.emit("receive:cords", playerCords);
   socket.emit("receive:msgHistory", messages);
   sendMsgToClient("Server", `Successfully Connected with id: ${socket.id}`, 2);
   socket.on("send:msg", (msg) => {
@@ -32,10 +33,11 @@ io.on("connection", (socket) => {
       player.x = cords.x;
       player.y = cords.y;
       player.direction = cords.direction;
-      player.moving = player.moving;
+      player.moving = cords.moving;
     } else {
       playerCords.push(cords);
     }
+    io.emit("receive:cords", playerCords);
   });
 
   socket.on("disconnect", () => {
@@ -43,6 +45,7 @@ io.on("connection", (socket) => {
     if (i != -1) {
       playerCords.splice(i, 1);
     }
+    socket.broadcast.emit("receive:cords", playerCords);
     sendMsgToClient("Server", "User Disconnected", 2);
   });
 });
