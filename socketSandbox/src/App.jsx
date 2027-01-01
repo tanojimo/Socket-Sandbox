@@ -6,7 +6,9 @@ import characterSprite from "./assets/characterSprite.png";
 import Sprite from "./services/Player.js";
 
 const App = () => {
-  const socket = createConnection("http://localhost:3000");
+  const [connected, setConnected] = useState(false);
+  const [connectionInput, setConnectionInput] = useState("");
+  const [socket, setSocket] = useState(null);
   const [messages, setMessages] = useState([]);
   const keyRef = useRef(new Set());
   const playerRef = useRef({
@@ -26,11 +28,16 @@ const App = () => {
     };
     setMessages((prev) => [...prev, obj]);
     if (sendBack) {
-      socket.emit("send:msg", obj);
+      if (socket) {
+        socket.emit("send:msg", obj);
+      }
     }
   };
 
   useEffect(() => {
+    if (!socket) {
+      return;
+    }
     socket.connect();
 
     socket.on("connect", () => {
@@ -64,7 +71,7 @@ const App = () => {
       socket.off("receive:cords");
       socket.disconnect();
     };
-  }, []);
+  }, [socket]);
 
   const canvasRef = useRef(null);
   useEffect(() => {
@@ -128,10 +135,12 @@ const App = () => {
         player.moving = isMoving;
 
         if (isMoving != wasMoving || timestamp - lastSent >= 10) {
-          socket.emit("send:cords", {
-            ...playerRef.current,
-            id: socket.id,
-          });
+          if (socket) {
+            socket.emit("send:cords", {
+              ...playerRef.current,
+              id: socket.id,
+            });
+          }
 
           lastSent = timestamp;
           wasMoving = isMoving;
@@ -200,12 +209,40 @@ const App = () => {
   }, []);
 
   return (
-    <div className="w-screen h-screen p-8 grid grid-cols-3 grid-rows-1 gap-5 overflow-hidden">
+    <div className="relative w-screen h-screen p-8 grid grid-cols-3 grid-rows-1 gap-5 overflow-hidden">
       <div className="col-span-2 flex justify-center items-center">
         <GameBox canvasRef={canvasRef} />
       </div>
       <div className="col-span-1 min-h-0 min-w-0">
         <Chat messages={messages} addMessage={addMessage} />
+      </div>
+      <div
+        className={`${connected ? "hidden" : "flex"} absolute bg-[rgba(0,0,0,0.6)] w-full h-full justify-center items-center`}
+      >
+        <div className="bg-bg w-100 py-10 rounded-2xl shadow-shadow flex flex-col gap-3 justify-center items-center">
+          <p className="text-2xl">Add Server Link</p>
+          <input
+            type="text"
+            value={connectionInput}
+            placeholder="Server Link..."
+            className="border-2 border-border rounded-md px-2 py-1 mt-2"
+            onChange={(e) => {
+              setConnectionInput(e.target.value);
+            }}
+          />
+          <button
+            className="border-2 border-border rounded-lg px-5 py-1 cursor-pointer text-text hover:text-text-h duration-75"
+            onClick={() => {
+              console.log(connectionInput != "");
+              if (connectionInput != "") {
+                setSocket(createConnection(connectionInput));
+                setConnected(true);
+              }
+            }}
+          >
+            Connect
+          </button>
+        </div>
       </div>
     </div>
   );
