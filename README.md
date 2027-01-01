@@ -36,7 +36,7 @@ Download the latest Server Files from the [Releases](https://github.com/tanojimo
 After Downloading:
 
 1. Unzip the server.zip file
-2. Click on server.exe
+2. Double click on start.bat
 3. Let the script run
 4. Copy the generated URL and paste it in the website
 5. Click Connect
