@@ -11,6 +11,8 @@ Socket sandbox has mainly two features.
 
 This is a simple game made using socket IO. The clients talk to the socketIO server and gets all player's information and shows it in the screen.
 
+<img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/adda5f04-ae12-48f9-8b08-75ff60e3db02" />
+
 ## Features
 
 - Completely Working Chat
