@@ -31,7 +31,7 @@ This is a simple game made using socket IO. The clients talk to the socketIO ser
 
 ## How to Play
 
-Download the latest Server Files from the [Releases]() (Only one person has to download this file and make the server, others can join with the generated link)
+Download the latest Server Files from the [Releases](https://github.com/tanojimo/Socket-Sandbox/releases/tag/Server) (Only one person has to download this file and make the server, others can join with the generated link)
 
 After Downloading:
 
