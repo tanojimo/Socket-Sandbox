@@ -64,11 +64,19 @@ const App = () => {
       playersRef.current = new Map(players.map((p) => [p.id, p]));
     });
 
+    socket.io.on("reconnect_failed", () => {
+      setConnectionInput("");
+      setConnected(false);
+      setSocket(null);
+      addMessage("Server", "Couldn't Connect to Server", 2, false);
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
       socket.off("receive:msg");
       socket.off("receive:cords");
+      socket.off("reconnect_failed");
       socket.disconnect();
     };
   }, [socket]);
@@ -233,10 +241,10 @@ const App = () => {
           <button
             className="border-2 border-border rounded-lg px-5 py-1 cursor-pointer text-text hover:text-text-h duration-75"
             onClick={() => {
-              console.log(connectionInput != "");
               if (connectionInput != "") {
                 setSocket(createConnection(connectionInput));
                 setConnected(true);
+                addMessage("Server", "Connecting to Server", 2, false);
               }
             }}
           >
