@@ -200,6 +200,15 @@ const App = () => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
+      const target = e.target;
+      if (
+        target.tagName == "INPUT" ||
+        target.tagName == "TEXTAREA" ||
+        target.tagName == "SELECT" ||
+        target.isContentEditable
+      ) {
+        return;
+      }
       keyRef.current.add(e.key.toLowerCase());
     };
 
