@@ -19,6 +19,7 @@ const App = () => {
   });
   const playersRef = useRef(new Map());
   const spritesRef = useRef(new Map());
+  const socketRef = useRef(null);
 
   const addMessage = (name, msg, type, sendBack = true) => {
     const obj = {
@@ -143,8 +144,10 @@ const App = () => {
         player.moving = isMoving;
 
         if (isMoving != wasMoving || timestamp - lastSent >= 10) {
-          if (socket) {
-            socket.emit("send:cords", {
+          const activeSocket = socketRef.current;
+
+          if (activeSocket?.connected) {
+            activeSocket.emit("send:cords", {
               ...playerRef.current,
               id: socket.id,
             });
@@ -172,7 +175,7 @@ const App = () => {
         player.draw(ctx, posX, posY);
 
         for (const [id, remotePlayer] of playersRef.current) {
-          if (id == socket.id) continue;
+          if (id == socketRef.current?.id) continue;
           let sprite = spritesRef.current.get(id);
 
           if (!sprite) {
@@ -224,6 +227,10 @@ const App = () => {
       window.removeEventListener("keyup", handleKeyUp);
     };
   }, []);
+
+  useEffect(() => {
+    socketRef.current = socket;
+  }, [socket]);
 
   return (
     <div className="relative w-screen h-screen p-8 grid grid-cols-3 grid-rows-1 gap-5 overflow-hidden">
