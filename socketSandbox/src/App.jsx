@@ -42,6 +42,7 @@ const App = () => {
     socket.connect();
 
     socket.on("connect", () => {
+      setConnected(true);
       socket.emit("send:cords", {
         ...playerRef.current,
         id: socket.id,
@@ -257,9 +258,8 @@ const App = () => {
           <button
             className="border-2 border-border rounded-lg px-5 py-1 cursor-pointer text-text hover:text-text-h duration-75"
             onClick={() => {
-              if (connectionInput != "") {
-                setSocket(createConnection(connectionInput));
-                setConnected(true);
+              if (connectionInput.trim() != "") {
+                setSocket(createConnection(connectionInput.trim()));
                 addMessage("Server", "Connecting to Server", 2, false);
               }
             }}
