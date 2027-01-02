@@ -150,7 +150,7 @@ const App = () => {
           if (activeSocket?.connected) {
             activeSocket.emit("send:cords", {
               ...playerRef.current,
-              id: socket.id,
+              id: activeSocket.id,
             });
           }
 
