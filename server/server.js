@@ -1,7 +1,7 @@
 const io = require("socket.io")(3000, {
   cors: {
     origin: [
-      "https://tanojimo.github.com/socketSandbox",
+      "https://tanojimo.github.io",
       "http://localhost:5173",
     ],
   },
